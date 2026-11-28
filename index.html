@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Resource Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <span>🎓</span>
+            <h2>Resource Hub</h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <button class="nav-link active" data-page="dashboard">🏠 Dashboard</button>
+        <button class="nav-link" data-page="new-request">📝 New Request</button>
+        <button class="nav-link" data-page="my-requests">📋 My Requests</button>
+        <button class="nav-link" data-page="resources">📦 Resources</button>
+        <button class="nav-link" data-page="admin">⚙️ Admin Panel</button>
+
+        <div class="sidebar-footer">
+            <p>Classroom Resource Hub</p>
+            <small>CSE326 Project</small>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p>Welcome to Classroom Resource Hub</p>
+            </div>
+            <div class="profile">
+                <span>👤</span>
+                <div>
+                    <strong>Student</strong>
+                    <small>College Portal</small>
+                </div>
+            </div>
+        </header>
+
+        
+        <section class="page active" id="dashboard">
+            <div class="welcome-box">
+                <div>
+                    <h2>Welcome to Classroom Resource Hub!</h2>
+                    <p>Request classroom equipment and track your requests easily.</p>
+                    <button class="primary-btn" onclick="showPage('new-request')">
+                        + Create New Request
+                    </button>
+                </div>
+                <div class="welcome-icon">🎓</div>
+            </div>
+
+            <h3 class="section-heading">Request Overview</h3>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>📋</span>
+                    <p>Total Requests</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+                <div class="stat-card pending">
+                    <span>⏳</span>
+                    <p>Pending</p>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+                <div class="stat-card approved">
+                    <span>✅</span>
+                    <p>Approved</p>
+                    <h2 id="approvedCount">0</h2>
+                </div>
+                <div class="stat-card rejected">
+                    <span>❌</span>
+                    <p>Rejected</p>
+                    <h2 id="rejectedCount">0</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <h3>Recent Requests</h3>
+                    <button class="text-btn" onclick="showPage('my-requests')">
+                        View All →
+                    </button>
+                </div>
+                <div id="recentRequests"></div>
+            </div>
+        </section>
+
+        
+        <section class="page" id="new-request">
+            <div class="content-card">
+                <h3>Submit a Classroom Resource Request</h3>
+                <p class="muted">Fill in the details below to request equipment.</p>
+
+                <form id="requestForm">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Student Name *</label>
+                            <input type="text" id="studentName" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Roll Number *</label>
+                            <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Classroom Number *</label>
+                            <input type="text" id="classroom" placeholder="e.g. Block 32, Room 101" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Resource Required *</label>
+                            <select id="resource" required>
+                                <option value="">Select Resource</option>
+                                <option>Projector</option>
+                                <option>Microphone</option>
+                                <option>Extension Board</option>
+                                <option>HDMI Cable</option>
+                                <option>VGA Cable</option>
+                                <option>Speakers</option>
+                                <option>Laptop</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Quantity *</label>
+                            <input type="number" id="quantity" min="1" max="20" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Required Date *</label>
+                            <input type="date" id="requestDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Start Time *</label>
+                            <input type="time" id="startTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>End Time *</label>
+                            <input type="time" id="endTime" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Purpose of Request *</label>
+                            <textarea id="purpose" rows="4" placeholder="Explain why you need this equipment..." required></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">Submit Request</button>
+                    <button type="reset" class="secondary-btn">Clear Form</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- MY REQUESTS -->
+        <section class="page" id="my-requests">
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>My Requests</h3>
+                        <p class="muted">Track the status of your requests.</p>
+                    </div>
+                    <select id="statusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Resource</th>
+                                <th>Date</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myRequestsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESOURCES -->
+        <section class="page" id="resources">
+            <h3 class="section-heading">Available Classroom Resources</h3>
+
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span>📽️</span>
+                    <h3>Projector</h3>
+                    <p>For classroom presentations and lectures.</p>
+                    <small>Presentation Equipment</small>
+                </div>
+                <div class="resource-card">
+                    <span>🎤</span>
+                    <h3>Microphone</h3>
+                    <p>For speeches, seminars and presentations.</p>
+                    <small>Audio Equipment</small>
+                </div>
+                <div class="resource-card">
+                    <span>🔌</span>
+                    <h3>Extension Board</h3>
+                    <p>For connecting multiple electronic devices.</p>
+                    <small>Electrical Equipment</small>
+                </div>
+                <div class="resource-card">
+                    <span>🔗</span>
+                    <h3>HDMI Cable</h3>
+                    <p>For connecting laptops to projectors.</p>
+                    <small>Connectivity Equipment</small>
+                </div>
+                <div class="resource-card">
+                    <span>🔊</span>
+                    <h3>Speakers</h3>
+                    <p>For classroom audio and multimedia.</p>
+                    <small>Audio Equipment</small>
+                </div>
+                <div class="resource-card">
+                    <span>💻</span>
+                    <h3>Laptop</h3>
+                    <p>For classroom demonstrations and presentations.</p>
+                    <small>Computing Equipment</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN PANEL -->
+        <section class="page" id="admin">
+            <div class="content-card">
+                <h3>Admin Request Management</h3>
+                <p class="muted">Review requests and update their status.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Resource</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Classroom Resource Hub | CSE326 Project</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
